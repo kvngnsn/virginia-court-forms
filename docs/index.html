@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virginia Court Forms</title>
+  <meta name="description" content="Fill official Virginia court PDF forms (and the federal SF-95) in your browser with a fixed field map. Nothing is uploaded.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to form</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <h1>Virginia Court Forms</h1>
+        <p class="tagline">Fill official Virginia court PDFs in your browser. Nothing is uploaded; the filled PDF is built on this device.</p>
+      </div>
+    </div>
+    <div class="notice" role="note">
+      <div class="wrap">
+        <strong>Not legal advice.</strong> Filled forms are drafts for attorney review. Official forms change: check
+        <a href="https://www.vacourts.gov/forms/home.html" rel="noopener">vacourts.gov</a> for the current revision before filing.
+        Not affiliated with the Supreme Court of Virginia or any court.
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <nav class="picker" aria-label="Forms">
+      <label class="search">
+        <span class="visually-hidden">Search forms</span>
+        <input id="search" type="search" placeholder="Search forms (e.g. 1433, waiver, garnishment)" autocomplete="off">
+      </label>
+      <div id="form-list"></div>
+    </nav>
+
+    <main id="main" class="content" tabindex="-1">
+      <details class="card profile" id="profile">
+        <summary>
+          <span class="summary-title">Case profile</span>
+          <span class="summary-sub">Enter case, party and signer details once; they pre-fill matching fields on every form.</span>
+        </summary>
+        <div class="profile-body">
+          <div class="row-actions">
+            <button type="button" id="load-sample" class="btn">Load sample (fictional)</button>
+            <button type="button" id="clear-profile" class="btn">Clear</button>
+            <button type="button" id="apply-profile" class="btn btn-primary">Apply to this form</button>
+            <label class="inline-check"><input type="checkbox" id="remember"> Remember on this device</label>
+          </div>
+          <p id="profile-warn" class="warn" hidden></p>
+          <div id="profile-fields"></div>
+        </div>
+      </details>
+
+      <section id="form-view" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Field maps cover every fillable field of each PDF, with labels copied from the printed form. Items marked <span class="tag tag-verify">verify</span> are unlabeled on the form itself.
+        Blank PDFs and field maps as of November 2026. Uses pdf-lib 1.17.1 (vendored). Source and tests: see the repository README.</p>
+    </div>
+  </footer>
+
+  <noscript><p class="wrap">This page needs JavaScript to fill PDFs. The blank forms are in the <a href="forms/INDEX.md">forms folder</a>.</p></noscript>
+
+  <script src="vendor/pdf-lib-1.17.1.min.js"></script>
+  <script src="vcf.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
